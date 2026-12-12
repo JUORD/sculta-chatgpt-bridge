@@ -32,7 +32,11 @@ Render supplies `PORT` automatically.
 1. Enable Resource Parameter Compatibility Profile.
 2. Enable Client ID Metadata Document Registration and Dynamic CIMD Registration.
 3. Create an Auth0 API whose Identifier exactly matches `MCP_RESOURCE_URL`.
-4. Ensure the API uses RS256 signing.
+   Auth0 API Identifiers cannot be edited after creation. The currently created
+   placeholder Identifier (`https://sculta-mcp-api`) will therefore need to be
+   replaced by deleting that placeholder API and creating the final API only
+   after the Render public URL is known.
+4. Ensure the final API uses RS256 signing.
 5. Use the Auth0 tenant domain as `AUTH0_DOMAIN`.
 
 The MCP client (ChatGPT) uses its own CIMD document as its client identity. The Auth0 application's Client ID is not the ChatGPT CIMD client ID. Do not expose or commit any Client Secret.
