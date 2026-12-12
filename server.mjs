@@ -131,7 +131,18 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url || "/", "http://localhost");
 
   if (req.method === "GET" && url.pathname === "/healthz") {
-    const alive = upstream.exitCode === null && !upstream.killed;
+    const ready = await new Promise((resolve) => {
+      const probe = http.get({ hostname: "127.0.0.1", port: UPSTREAM_PORT, path: "/healthz", timeout: 1500 }, (response) => {
+        response.resume();
+        resolve(response.statusCode === 200);
+      });
+      probe.on("error", () => resolve(false));
+      probe.on("timeout", () => {
+        probe.destroy();
+        resolve(false);
+      });
+    });
+    const alive = ready && upstream.exitCode === null && !upstream.killed;
     return sendJson(res, alive ? 200 : 503, { status: alive ? "ok" : "starting" });
   }
 
