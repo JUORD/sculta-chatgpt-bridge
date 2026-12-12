@@ -22,10 +22,10 @@ Do not deploy until the Auth0 API Identifier is set to the exact public MCP URL,
 ## Required Render environment variables
 
 - `AUTH0_DOMAIN`: Auth0 tenant domain, for example `dev-xxxx.us.auth0.com` (without protocol).
-- `MCP_RESOURCE_URL`: exact final public URL ending in `/mcp`, for example `https://your-service.onrender.com/mcp`.
+- `MCP_RESOURCE_URL`: optional on Render; the app derives it from Render's `RENDER_EXTERNAL_URL`. For local hosting, set the exact public HTTPS URL ending in `/mcp`.
 - `UPSTREAM_PORT`: internal port, defaults to `10001`.
 
-Render supplies `PORT` automatically.
+Render supplies `PORT` and `RENDER_EXTERNAL_URL` automatically.
 
 ## Auth0 setup
 
