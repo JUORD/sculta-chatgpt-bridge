@@ -158,6 +158,7 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, {
       resource: MCP_RESOURCE_URL,
       authorization_servers: [issuer],
+      scopes_supported: ["mcp:tools"],
       bearer_methods_supported: ["header"]
     });
   }
