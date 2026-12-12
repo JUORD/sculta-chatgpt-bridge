@@ -69,7 +69,7 @@ function sendJson(res, status, body, extraHeaders = {}) {
 }
 
 function sendUnauthorized(res, error = "invalid_token") {
-  res.setHeader("www-authenticate", `Bearer resource_metadata="${metadataUrl}", error="${error}"`);
+  res.setHeader("www-authenticate", `Bearer resource_metadata="${metadataUrl}", scope="mcp:tools", error="${error}"`);
   sendJson(res, 401, { error: "unauthorized", message: "A valid Auth0 access token is required." });
 }
 
@@ -82,13 +82,18 @@ async function authenticate(req, res) {
   }
 
   try {
-    await jwtVerify(match[1], jwks, {
+    const { payload } = await jwtVerify(match[1], jwks, {
       issuer,
       audience: MCP_RESOURCE_URL,
       algorithms: ["RS256"],
       clockTolerance: 5,
       requiredClaims: ["exp", "iat"]
     });
+    const scopes = typeof payload.scope === "string" ? payload.scope.split(/\\s+/) : [];
+    if (!scopes.includes("mcp:tools")) {
+      sendUnauthorized(res, "insufficient_scope");
+      return false;
+    }
     return true;
   } catch (error) {
     console.warn("Rejected MCP request: token validation failed.");
