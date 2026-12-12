@@ -1,0 +1,16 @@
+{
+  "name": "sculta-chatgpt-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remote Streamable HTTP bridge for the Sculta MCP server",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "supergateway --stdio \"npx -y -p sculta-3d sculta-mcp\" --outputTransport streamableHttp --streamableHttpPath /mcp --healthEndpoint /healthz --stateful --port ${PORT:-10000} --host 0.0.0.0 --logLevel info"
+  },
+  "dependencies": {
+    "sculta-3d": "latest",
+    "supergateway": "latest"
+  }
+}
