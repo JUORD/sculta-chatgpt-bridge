@@ -5,7 +5,8 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 const PORT = Number(process.env.PORT || 10000);
 const UPSTREAM_PORT = Number(process.env.UPSTREAM_PORT || 10001);
 const AUTH0_DOMAIN = (process.env.AUTH0_DOMAIN || "").trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
-const MCP_RESOURCE_URL = (process.env.MCP_RESOURCE_URL || "").trim();
+const renderBaseUrl = (process.env.RENDER_EXTERNAL_URL || "").trim().replace(/\/+$/, "");
+const MCP_RESOURCE_URL = (process.env.MCP_RESOURCE_URL || (renderBaseUrl ? `${renderBaseUrl}/mcp` : "")).trim();
 
 if (!AUTH0_DOMAIN) throw new Error("Missing required environment variable: AUTH0_DOMAIN");
 if (!MCP_RESOURCE_URL) throw new Error("Missing required environment variable: MCP_RESOURCE_URL");
