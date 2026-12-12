@@ -9,7 +9,7 @@ ChatGPT → HTTPS /mcp → Auth0 JWT verification → Supergateway → sculta-mc
 ## Security
 
 - The public `/mcp` endpoint requires an Auth0-signed access token.
-- Tokens are verified using the tenant JWKS, exact issuer, exact audience/resource URL, RS256, and expiry.
+- Tokens are verified using the tenant JWKS, exact issuer, exact audience/resource URL, RS256, expiry, and the `mcp:tools` scope.
 - Missing or invalid tokens receive HTTP 401 with a Protected Resource Metadata challenge.
 - OAuth discovery metadata is served at:
   - `/.well-known/oauth-protected-resource`
@@ -36,8 +36,9 @@ Render supplies `PORT` automatically.
    placeholder Identifier (`https://sculta-mcp-api`) will therefore need to be
    replaced by deleting that placeholder API and creating the final API only
    after the Render public URL is known.
-4. Ensure the final API uses RS256 signing.
-5. Use the Auth0 tenant domain as `AUTH0_DOMAIN`.
+4. On the final API, add the permission `mcp:tools`.
+5. Ensure the final API uses RS256 signing.
+6. Use the Auth0 tenant domain as `AUTH0_DOMAIN`.
 
 The MCP client (ChatGPT) uses its own CIMD document as its client identity. The Auth0 application's Client ID is not the ChatGPT CIMD client ID. Do not expose or commit any Client Secret.
 
@@ -56,7 +57,7 @@ The public-facing server listens on `PORT`; Supergateway listens on loopback at 
 
 ## Important limitations
 
-- This bridge validates Auth0 access tokens but does not yet enforce per-tool scopes. Configure least-privilege scopes before granting access to additional users.
+- The gateway currently enforces one shared `mcp:tools` scope for all Sculta tools. Add narrower per-tool scopes if access is later shared with other users.
 - Sculta tools may modify or export project data. Only connect trusted clients and review tool calls.
 - Render's free service may sleep or have cold starts. Confirm current plan availability in your account.
 - Package versions should be pinned and lockfile committed after a successful end-to-end test.
