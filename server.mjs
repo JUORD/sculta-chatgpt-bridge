@@ -89,7 +89,7 @@ async function authenticate(req, res) {
       clockTolerance: 5,
       requiredClaims: ["exp", "iat"]
     });
-    const scopes = typeof payload.scope === "string" ? payload.scope.split(/\\s+/) : [];
+    const scopes = typeof payload.scope === "string" ? payload.scope.split(/\s+/) : [];
     if (!scopes.includes("mcp:tools")) {
       sendUnauthorized(res, "insufficient_scope");
       return false;
