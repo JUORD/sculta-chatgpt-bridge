@@ -11,7 +11,5 @@ services:
         value: "20"
       - key: AUTH0_DOMAIN
         sync: false
-      - key: MCP_RESOURCE_URL
-        sync: false
       - key: UPSTREAM_PORT
         value: "10001"
