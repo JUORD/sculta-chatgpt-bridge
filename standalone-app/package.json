@@ -8,6 +8,6 @@
   },
   "scripts": {
     "start": "node server/index.mjs",
-    "check": "node --check server/index.mjs && node --check server/config.mjs"
+    "check": "node --check server/index.mjs && node --check server/config.mjs && node --check server/ai-router.mjs && node --check server/providers/gemini.mjs && node --check server/providers/openai-compatible.mjs"
   }
 }
