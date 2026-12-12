@@ -60,7 +60,7 @@ list. Do not consider the service connected until `eval`, `inspect`, `tx`, and
 ## Notes
 
 - Render web services must listen on `0.0.0.0` and the provided `PORT`.
-- `render.yaml` uses a paid Starter plan placeholder; choose a plan in Render
-  after reviewing current pricing and availability.
+- `render.yaml` currently requests Render's `free` plan. Confirm that this
+  plan is available for the service in your Render account before deploying.
 - Package versions use `latest` for this starter. Pin and lock tested versions
   before production.
