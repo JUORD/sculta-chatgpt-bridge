@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131a">
+  <title>Sculta Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="التنقل">
+      <div class="brand"><span class="brand-mark">S</span><span>Sculta Studio</span></div>
+      <button class="new-chat" type="button" disabled>＋ محادثة جديدة</button>
+      <div class="side-label">مساحة العمل</div>
+      <div class="nav-item active">⌂ <span>المساعد</span></div>
+      <div class="nav-item muted">▧ <span>المشاريع</span></div>
+      <div class="nav-item muted">⚙ <span>الإعدادات</span></div>
+      <div class="sidebar-foot">نسخة تأسيسية · 0.1.0</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><span class="eyebrow">مساحة الذكاء الاصطناعي</span><h1>المساعد</h1></div>
+        <div class="status"><span class="status-dot"></span><span id="server-status">يتصل بالخادم...</span></div>
+      </header>
+
+      <section class="welcome">
+        <div class="orb">S</div>
+        <p class="eyebrow">SCULTA WORKSPACE</p>
+        <h2>ماذا تريد أن تنفّذ؟</h2>
+        <p class="intro">ستتمكن من وصف المهمة، وسيخطط المساعد لها ويستخدم أدوات Sculta عند ربطها.</p>
+        <div class="notice"><strong>النسخة التأسيسية</strong><span>واجهة التطبيق جاهزة مبدئياً. الذكاء الاصطناعي وSculta MCP لم يتم ربطهما بعد.</span></div>
+      </section>
+
+      <section class="composer-wrap" aria-label="إرسال مهمة">
+        <form id="prompt-form" class="composer">
+          <textarea id="prompt" rows="2" placeholder="اكتب المهمة التي تريد تنفيذها..." disabled></textarea>
+          <div class="composer-bottom">
+            <span class="hint">سيتم تفعيل الإرسال بعد توصيل مزود الذكاء الاصطناعي.</span>
+            <button type="submit" disabled>إرسال ↑</button>
+          </div>
+        </form>
+      </section>
+      <footer class="footer">Sculta Studio · بيئة تنفيذ مستقلة</footer>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
