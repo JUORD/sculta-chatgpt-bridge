@@ -48,6 +48,10 @@ Open `http://127.0.0.1:3000`. Configure provider keys and model IDs in the serve
 5. Conversation store: persist messages, tool calls, results, and generated artifact references.
 6. UI activation: enable prompt submission only after end-to-end tests pass.
 
+## Sculta MCP contract
+
+The verified upstream MCP transport, four tool names, argument contracts, and filesystem-root restrictions are documented in [docs/sculta-mcp-contract.md](docs/sculta-mcp-contract.md). The app has not yet completed a live MCP handshake.
+
 ## Security rules
 
 - API keys and MCP credentials stay on the server.
