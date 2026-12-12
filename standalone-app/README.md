@@ -2,22 +2,26 @@
 
 An independent, mobile-first workspace for instructing an AI assistant to operate Sculta through MCP tools.
 
-## Current stage: foundation
+## Current stage: AI provider foundation
 
 Included:
 - Arabic RTL responsive application shell.
 - Minimal Node.js 20+ HTTP server.
 - Static asset serving with path traversal protection.
-- Health endpoint at `/api/health`.
-- Server-side environment template for future provider credentials.
+- Health endpoint at `/api/health`, including provider configuration status.
+- Server-side Gemini adapter.
+- Server-side OpenAI-compatible adapters for Groq and OpenRouter.
+- Ordered provider fallback for timeouts, rate limits, and temporary upstream failures.
+- Bounded JSON request size and prompt length.
 
 Not connected yet:
-- Gemini, Groq, or OpenRouter API calls.
-- AI tool/function calling.
+- AI function/tool calling and bounded tool-execution loop.
 - Sculta MCP transport or execution.
-- User accounts, persistent conversations, and file storage.
+- Persistent conversation history and artifact storage.
+- Authentication, per-user quotas, and production deployment hardening.
+- Live provider requests (requires API keys in server environment).
 
-The interface intentionally keeps sending disabled until the server-side AI and tool-execution layers are implemented and tested.
+The browser never receives provider API keys. Do not commit a real `.env` file.
 
 ## Run locally
 
@@ -28,15 +32,18 @@ cp .env.example .env
 npm start
 ```
 
-Open `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:3000`. Configure provider keys and model IDs in the server environment before using `POST /api/chat`.
 
-Node.js 20 or newer is required. No third-party packages are needed for this foundation.
+## API
+
+- `GET /api/health` — application and provider readiness.
+- `POST /api/chat` — accepts `{"prompt":"..."}`, returns the provider, model, response, and whether fallback was used.
 
 ## Planned architecture
 
-1. Provider adapters: Gemini native API and OpenAI-compatible providers (Groq, OpenRouter).
-2. AI router: provider selection, quota/error classification, safe fallback, and model capability registry.
-3. Tool orchestration: bounded tool-call loop, schema validation, execution audit, and explicit approval for destructive actions.
+1. Provider adapters and quota-aware fallback.
+2. AI tool/function calling with a bounded execution loop.
+3. Tool orchestration: schema validation, execution audit, and explicit approval for destructive actions.
 4. Sculta MCP client: connect only after confirming the installed Sculta server's supported transport and tool schemas.
 5. Conversation store: persist messages, tool calls, results, and generated artifact references.
 6. UI activation: enable prompt submission only after end-to-end tests pass.
